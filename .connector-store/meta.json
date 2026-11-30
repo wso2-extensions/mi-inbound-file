@@ -89,7 +89,7 @@
                             "type": "string",
                             "required": true,
                             "defaultValue": "",
-                            "description": "The interval for the connection."
+                            "description": "The time between two polls, in milliseconds."
                         },
                         {
                             "name": "cronExpression",
@@ -151,8 +151,8 @@
                             "name": "transport.vfs.WorkerPoolSize",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "4"
+                            "defaultValue": "4",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.ActionAfterProcess",
@@ -181,6 +181,13 @@
                             "required": false,
                             "defaultValue": "DELETE",
                             "description": ""
+                        },
+                        {
+                            "name": "transport.vfs.FailOnErrorCode",
+                            "type": "checkbox",
+                            "required": false,
+                            "defaultValue": "False",
+                            "description": "When true, a file whose flow ends with the ERROR_CODE property takes the action after failure, also when the error sequence handled the fault. A flow that recovers from an error removes ERROR_CODE, else the file fails. A fault after a non blocking call is not seen, so a call whose fault must decide the file needs blocking true. A fault in a branch of a scatter gather, a foreach with a collection, an iterate, or a clone that runs its branches in parallel, is on a copy of the message and is not seen either. A flow that writes one file to several targets runs the writes on the message of the file, not on copies. When false, a fault that the error sequence handles leaves the file processed, as on the transport."
                         },
                         {
                             "name": "transport.vfs.MoveAfterFailure",
@@ -221,29 +228,36 @@
                             "name": "transport.vfs.ReplyFileURI",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.ReplyFileName",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "response.xml"
+                            "defaultValue": "response.xml",
+                            "description": ""
+                        },
+                        {
+                            "name": "transport.vfs.MaskHeaderPassword",
+                            "type": "checkbox",
+                            "required": false,
+                            "defaultValue": "False",
+                            "description": "When true, the file address and the reply address in the transport headers show the password masked. By default they hold the password, as the transport does."
                         },
                         {
                             "name": "transport.vfs.Append",
                             "type": "checkbox",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "False"
+                            "defaultValue": "False",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.CreateFolder",
                             "type": "checkbox",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "False"
+                            "defaultValue": "False",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.MaxRetryCount",
@@ -257,14 +271,14 @@
                             "type": "string",
                             "required": false,
                             "defaultValue": "30s",
-                            "description": ""
+                            "description": "The wait between two tries to reach the polled folder after a failure. A bare number below 1000 is in seconds, a bare number of 1000 or more is in milliseconds, and the suffix s or ms is taken as written."
                         },
                         {
                             "name": "transport.vfs.FailedRecordNextRetryDuration",
                             "type": "string",
                             "required": false,
                             "defaultValue": "30000",
-                            "description": ""
+                            "description": "The first wait before a failed post action is tried again, in milliseconds. It doubles at each try up to 30 minutes."
                         },
                         {
                             "name": "transport.vfs.Locking",
@@ -283,7 +297,7 @@
                         {
                             "name": "transport.vfs.AutoLockReleaseInterval",
                             "type": "string",
-                            "required": true,
+                            "required": false,
                             "defaultValue": "",
                             "description": "Deprecated. Used for migration from older configurations."
                         },
@@ -298,29 +312,29 @@
                             "name": "transport.vfs.MaxReadTransportErrors",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "3"
+                            "defaultValue": "3",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.StopTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "60s"
+                            "defaultValue": "60s",
+                            "description": "The longest wait for the files in flight at undeploy, deactivate and handover. A bare number is in seconds. The suffix ms gives milliseconds."
                         },
                         {
                             "name": "transport.vfs.LockStaleAge",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "900000"
+                            "defaultValue": "",
+                            "description": "The age after which a lock counts as stale, in milliseconds. -1 means never. A value below 60000 is raised to 60000."
                         },
                         {
                             "name": "transport.vfs.FailedRecordFlagAfterRetries",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "12"
+                            "defaultValue": "12",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.SFTPIdentities",
@@ -424,260 +438,267 @@
                             "name": "transport.vfs.waitTimeBeforeRead",
                             "type": "string",
                             "required": false,
-                            "description": "Deprecated. Ignored when set.",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "Deprecated. Ignored when set."
                         },
                         {
                             "name": "transport.vfs.IsMounted",
                             "type": "checkbox",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "False"
+                            "defaultValue": "False",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.TempFolderName",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ".part"
+                            "defaultValue": ".part",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.TempFileSuffix",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ".part"
+                            "defaultValue": ".part",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.ResolveHostsDynamically",
                             "type": "string",
                             "required": false,
-                            "description": "Deprecated. Ignored when set.",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "Deprecated. Ignored when set."
                         },
                         {
                             "name": "transport.vfs.SFTPSessionTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "The SFTP session timeout, in milliseconds."
                         },
                         {
                             "name": "transport.vfs.SFTPKeepAliveCount",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.SFTPConnectTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "The bound of the SFTP connect, in milliseconds."
                         },
                         {
                             "name": "transport.vfs.FTPConnectTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "The bound of the FTP connect, in milliseconds."
                         },
                         {
                             "name": "transport.vfs.FTPSocketTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "The read timeout of the FTP control connection, in milliseconds."
                         },
                         {
                             "name": "transport.vfs.FTPDataTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "The read timeout of an FTP data connection, in milliseconds."
                         },
                         {
                             "name": "transport.vfs.SMB2ReadTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "The SMB2 read timeout, in milliseconds."
                         },
                         {
                             "name": "transport.vfs.SMB2WriteTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "The SMB2 write timeout, in milliseconds."
                         },
                         {
                             "name": "transport.vfs.SMB2TransactTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "The SMB2 transact timeout, in milliseconds."
+                        },
+                        {
+                            "name": "transport.vfs.SMB2DfsEnabled",
+                            "type": "checkbox",
+                            "required": false,
+                            "defaultValue": "True",
+                            "description": "When true, the SMB2 client resolves DFS paths. Set false for a server that does not use DFS."
                         },
                         {
                             "name": "transport.vfs.WriteStallTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "The longest time a write may make no progress, in milliseconds. 0 turns the check off."
                         },
                         {
                             "name": "transport.vfs.SFTPKeyExchangeAlgorithms",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.SFTPHostKeyAlgorithms",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.SFTPCiphers",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.SFTPMacs",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.SFTPPubkeyAcceptedAlgorithms",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.passive",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.implicit",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.protection",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.ssl.keystore",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.ssl.truststore",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.ssl.kspassword",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.ssl.tspassword",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.ssl.keypassword",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "filetype",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.EncryptionEnabled",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "vfs.diskShareAccessMask",
                             "type": "string",
                             "required": false,
-                            "description": "",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.AvoidPermissionCheck",
                             "type": "checkbox",
                             "required": false,
-                            "description": "",
-                            "defaultValue": "True"
+                            "defaultValue": "True",
+                            "description": ""
                         },
                         {
                             "name": "transport.vfs.ActionAfterErrors",
                             "type": "string",
                             "required": false,
-                            "description": "Deprecated. Ignored when set.",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "Deprecated. Ignored when set."
                         },
                         {
                             "name": "transport.vfs.MoveAfterErrors",
                             "type": "string",
                             "required": false,
-                            "description": "Deprecated. Ignored when set.",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "Deprecated. Ignored when set."
                         },
                         {
                             "name": "transport.vfs.DistributedLock",
                             "type": "string",
                             "required": false,
-                            "description": "Deprecated. Ignored when set.",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "Deprecated. Ignored when set."
                         },
                         {
                             "name": "transport.vfs.DistributedTimeout",
                             "type": "string",
                             "required": false,
-                            "description": "Deprecated. Ignored when set.",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "Deprecated. Ignored when set."
                         },
                         {
                             "name": "transport.vfs.ClusterAware",
                             "type": "string",
                             "required": false,
-                            "description": "Deprecated. Ignored when set.",
-                            "defaultValue": ""
+                            "defaultValue": "",
+                            "description": "Deprecated. Ignored when set."
                         }
                     ],
                     "isHidden": false
